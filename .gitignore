@@ -1,0 +1,14 @@
+# macOS
+.DS_Store
+._*
+.Spotlight-V100
+.Trashes
+
+# Roblox Studio lock / temp files
+*.rbxl.lock
+*.rbxlx.lock
+*.bak
+
+# Editor / IDE
+.vscode/
+.idea/
