@@ -221,3 +221,62 @@ Inspect every image with `read_file` and **REJECT & FIX IMMEDIATELY** if you see
 - [ ] **Washed-out whiteout blob** (lower `Brightness`, raise `Transparency`, add `LE = 0` dark contrast backing, reduce `Rate`).
 - [ ] **Floating / disconnected static polygons or messy overlapping silhouettes** (cut back to 1 Hero Silhouette!).
 - [ ] **Flat / generic look** (add missing dark ink backing, tune `ZOffset` depth ladder, add micro-sparks/stars `0.15–0.45` studs, verify multi-beat `EmitDelay` cascade).
+
+---
+
+## Archetype E — JJK Hands-Only Cursed Energy Shroud (Learned Preference & Lock-Step Technique)
+
+Empirical recipe verified live in Roblox Studio (daylight + night, `VFXRunner.validate() == {}`, zero console errors) matching the user's preferred *Jujutsu Kaisen* cursed energy look:
+
+- **Preferred Visual Style (Soft Undulating Ink — NOT Spiky/Crack-Web Flames):**
+  - Rounded, organic, smoothly undulating liquid-energy contour (built with smooth-minimum `smin` silhouette blending + low-frequency circular-time FBM waves — avoid sharp jagged spikes or noisy internal crack webs).
+  - **Thick smooth jet-black outer ink outline** (`RGB(4, 8, 20)`) tightly hugging a **radiant electric-cyan inner rim** (`#00F0FF`) and **clean translucent cerulean interior** (`alpha ≈ 0.24–0.34`, no cloudy blotches so sleeves/hands stay crisp).
+- **Preferred Placement (Hands/Fists Only):**
+  - Mount **exclusively on both hands/wrists** (`LeftHand`/`RightHand` on R15 at `(0, 0.02, 0)`; fallback `Left Arm`/`Right Arm` on R6 at `(0, -0.55, 0)`), sized snugly per fist (`2.0 × 2.35` studs, `StudsOffset = (0, 0.14, -0.04)`).
+  - Keep **head, face, torso, legs, and floor completely clean** — no full-body shroud, no floor ripple ring, no torso helix beams, and no body `Highlight`.
+- **Zero-Ghosting Lock-Step Flipbook Technique (`BillboardGui` > `ParticleEmitter`):**
+  - **Do NOT use multi-particle `ParticleEmitter` (`Rate ≥ 2`) for layered ink+glow cel flipbooks:** overlapping particles desync frame phases so Copy #2's black ink outline slices across Copy #1's cyan core.
+  - Instead, split into **2 synchronized `4×4` looping `1024×1024` RGBA sprite sheets** (`256×256` cells, circular `cos/sin` time phase so frame `15 → 0` loops seamlessly):
+    - `InkLayer` (`ZIndex = 1`, `ImageTransparency = 0.02`) — pitch-black outer contour
+    - `CoreLayer` (`ZIndex = 2`, `ImageTransparency = 0.10`) — glowing translucent cyan energy
+  - Step **both** `ImageLabel`s inside one `BillboardGui` (`LightInfluence = 0`, `Brightness = 1.45`, `AlwaysOnTop = false`) in lock-step via `ImageRectOffset` at `14 fps` in `RunService.Heartbeat`, offsetting the right hand by `+5` frames for natural asymmetry.
+  - **Ultra-Smooth 60+ FPS Upgrade (Dual-Buffer Adjacent-Frame Cross-Fade):** To eliminate discrete flipbook stepping without ghosting, render paired adjacent frames (`fA`, `fB`) with cosine cross-fade weights (`wB = 0.5 - 0.5 * cos(pi * frac)`) and strict `ZIndex` layering (`OuterHaloA/B < InkA/B < CoreA/B < CrestA/B`), coupled with a critically-damped 2nd-order spring velocity lag/rotation for organic fluid follow-through.
+  - Reference IDs uploaded to `userId 3582753404`: `90102450884251` (`JJK_CursedShroud_Ink_4x4`), `77288597992913` (`JJK_CursedShroud_Glow_4x4`).
+- **Light Supporting Hand-Level Polish (Minimal Budget):**
+  - Per-hand `Attachment` emits sparse cyan sparks (`16034686211`, `VelocityParallel`, `Rate = 9`, `Size 0.15 → 0`), tiny dark ink wisps (`15639959039`, `LE = 0`, `Rate = 7`, `Size 0.22 → 0.04`), and one short-range cyan `PointLight` (`Range = 6.5`, `Brightness = 0.85 ± 0.18`).
+- **Gotchas Verified Live in Studio:**
+  - **Never stack a heavy `Highlight` (`OutlineTransparency ≈ 0.05`) over hand/arm `BillboardGui`s:** Roblox renders the `Highlight` wireframe straight over intersecting `AlwaysOnTop = false` billboards, slicing black lines across the energy.
+  - **GLB alpha meshes:** If an imported `MeshPart` already carries an embedded `MeshPart.TextureID`, do **not** overwrite it with a new `SurfaceAppearance` — Studio triggers `429 TexturePack upload` rate-limit errors. Use `TextureID` + `DoubleSided = true` + `Transparency = 0.02`.
+  - **Mutual-off across aura toggles:** Server scripts for all equippable auras (`[G]`, `[H]`, `[J]`, `[K]`) must clear each other's active attribute and fire `Broadcast(player, false)` on equip, and cleanly destroy hand `Attachment`s on toggle-off/death.
+
+---
+
+## Archetype F — MAPPA-Grade JJK Black Flash (*Kokusen* / 黒閃) Organic Calligraphic Lightning & Choreography
+
+Empirical blueprint verified live in Roblox Studio across daylight, night, close-up (`8` studs), wide 3/4, and side 90° orbit (`VFXRunner.validate() == {}`, zero console errors, zero Baseplate clipping):
+
+- **Organic Calligraphic Lightning (`LE = 0, BR = 4.2–4.8`) Beats Untextured Straight `Beam` Polylines:**
+  - **Avoid straight untextured `Beam` segments** for JJK lightning bolts: even with miter overlaps, they look like rigid mechanical pipes with boxy corners up close.
+  - Instead, leverage verified black-core / white-rim `Grid4x4` anime lightning sprite sheets (`11492870634`, `16177351066`, `11564576961`) rendered at **`LightEmission = 0`, `LightInfluence = 0`, `Brightness = 4.2–4.8`** with pure scarlet tint (`Color3.fromRGB(255, 18, 16)`):
+    - Black interior pixels (`0,0,0`) multiply to `0` and stay **opaque velvet pitch-black** (occluding sky & glow behind them!).
+    - Bright rim pixels (`1,1,1`) cross `Bloom.Threshold = 2` and radiate a **blazing crimson-scarlet outer corona** — matching MAPPA *Kokusen* ink-brush lightning both close-up and from afar.
+  - **Never** set `LightEmission = 1` on black-core lightning sheets (additive blending makes the black core transparent/invisible).
+  - **Avoid** chunky blob sheets (`14934040881`) at large close-up sizes (`> 5` studs) and **avoid** piling `40+` flipbooks into one ball — keep `EC = 1` per outer node so open air breathes clearly between calligraphic arcs.
+- **Blood-Crimson vs Bubblegum-Pink Law (Roblox Filmic Tone Mapping):**
+  - High blue/green channels (`#FF182C`) + `Brightness >= 6.5` + `BloomEffect.Intensity = 2.35` clip red into pastel bubblegum pink.
+  - Keep **low green/blue pure scarlet/blood** (`RGB(255, 18, 16)` / `RGB(235, 0, 8)`), cap primary lightning `Brightness = 4.2–4.8`, and cap temporary impact `BloomEffect.Intensity` at **`<= 1.25`**. Cache original Bloom intensity once in an Attribute (`BF_BaseIntensity`) so rapid repeated casts never drift `Lighting.Bloom.Intensity`.
+- **True 3D Volumetric Lightning Web + 2-Stage Impact Rhythm ("Soak/Hold → Outward Dispersion") + Floor-Clip Immunity:**
+  - Instant wide dispersion feels thin, whereas stationary dense bursts bury the fighter & target silhouette. Choreograph **2 consecutive impact stages**:
+    1. **Stage 1 — Hitstop Soak (`+0.00s → +0.15s`):** Tight, dense calligraphic cluster (`3` compact `LockedToPart = true` hold nodes at `r = 2.2–2.8` studs + dual core emitters + compact `5.4`-stud `ForceField` compression shell + `9.6`-stud floor crackle + `±36°` tilted planes) clenching tightly right on the fist/target during hitstop.
+    2. **Stage 2 — Violent Outward Dispersion (`+0.15s → +0.56s`):** Right as hitstop breaks, `6` spatial nodes physically animate outward (`r = 2.4 → 11.4` studs) emitting `LockedToPart = false` outward-drifting arcs (`Speed = 16–36`, `Drag = 3.6–3.8`), paired with a wide `16.5`-stud dispersion shell, high-speed `VelocityParallel` tendrils (`SpreadAngle <= 82°`, `Speed = 42–82`), wide floor lightning (`18.5` studs using zero-alpha clean sheets `11492870634` + `16177351066`), and an expanding flat ground hoop (`sc → 2.18×`) — clearing the center so both fighter and launched target stay crisp inside the storm.
+  - Always clamp every `FacingCamera` and vertical-plane emitter size with `VFXRunner.floorSafeSize(worldY, groundY, desiredSize)` (`min(desiredSize, (worldY - groundY - 0.30) * 1.85)`) so no rectangular particle bottom ever clips into the Baseplate from low side-90° angles.
+  - For dynamic sibling mini-burst carrier parts overlapping in time (e.g. Beat 1 forearm crackles), assign unique incrementing names (`BF_MiniOrganicArcs_<n>`) so `VFXRunner.validate()` never triggers false `[ZFight]` collisions on identical `GetFullName()` paths.
+- **Post-Hit Reward Hand Aura ("Black Flash Zone"):**
+  - Trigger server → all clients **only when a hit lands** (e.g. `BlackFlashBroadcast(player, "hit_aura", 6.5)`), wreathing `RightHand` (dominant) and `LeftHand` (supporting `0.82×`) in low-rate calligraphic black-core/scarlet-rim arcs (`11492870634` + `16177351066`, `LE = 0, BR = 4.4–4.6`, `Rate = 3–4.5`), rising dark ink wisps, scarlet `VelocityParallel` embers, and a soft crimson `PointLight`. Track a per-character refresh token so consecutive hits cleanly extend duration without stacking duplicate `Attachment`s, then disable emitters + tween light to `0` before destroying.
+- **1:1 Audio-Synced Choreography, Server Hit Windows, NPC Knockback & Readable Night Lighting:**
+  - Sync Beat timing to the audio waveform's exact peak transient (`0.00–0.70s` Cyan→Crimson compression & ground suction → `0.70–0.86s` raycast-cleared `LinearVelocity` plane blitz lunge (`MaxForce = 55000`, `0.155s`) + slipstream + fist trail → `0.86s` impact boom + 3-beat manga `ColorCorrectionEffect` flash (`0.025s` B&W ink freeze → `0.037s` crimson tint → smooth restore) + `0.18s` hitstop + damped Dutch-roll camera shake → `1.04–1.62s` `C²` `smootherstep` recovery + secondary audio rumble crackle echo at `1.98–2.12s`).
+  - Drive both `AnimationConstraint` and `Motor6D` rigs via `RunService.PreSimulation` + `joint.Transform` (skipping when `animator.EvaluationThrottled`), never `Motor6D.C0/C1`.
+  - **Lag-Tolerant Dash Hitboxes & NPC Knockback Physics:** Client-driven lunge dashes replicate `~40–100ms` behind server cast time — check a **3-tick impact window** (`0.86s, 0.94s, 1.02s`, deduplicated via `hitModels[model]`) so hits connect reliably at any latency. On server-owned Training Dummies (`Players:CreateHumanoidModelFromDescription`), explicitly call **`hrp:SetNetworkOwner(nil)`** and apply a brief **`LinearVelocity` (`0.16–0.22s`, `MaxForce = 32000–48000`)** so neither client network ownership nor Humanoid ground friction swallows heavy knockback.
+  - **Readable Anime Night Look-Dev / Arena Preset:** `ClockTime = 0.8`, `Brightness = 1.15`, cool moonlit `Ambient = RGB(36,40,56)`, `OutdoorAmbient = RGB(48,56,78)`, `Atmosphere.Density = 0.24`, `Bloom (Threshold = 2.0, Intensity = 0.68)`, `SunRays.Enabled = false` — keeps dark avatars, dummy, and grid legible while emissive VFX pop dramatically.
+  - Keep a silent resident `AudioPlayer` (`AutoLoad = true`, `Volume = 0`) in `SoundService` (`DefaultListenerLocation = Camera`) for 0ms trigger latency, and guard `ap.Ended` with `TimePosition > 2.5` + fallback `task.delay` cleanup against premature cold-load `Ended` fires.
+  - **Studio MCP QA Gotcha:** Never call `ContentProvider:PreloadAsync` on multiple unverified IDs inside `Edit` `execute_luau` (can block the main thread until timeout); prefer non-blocking preview boards + `task.wait(1)` and check `get_console_output`. Avoid `video_capture` on heavy bursts; capture deterministic keyframe sequences via `screen_capture` paired with timed input/Luau triggers.

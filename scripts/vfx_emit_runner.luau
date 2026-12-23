@@ -67,6 +67,12 @@ VFXRunner.Transparency = {
 	}),
 }
 
+--- Clamps a FacingCamera / vertical-plane burst size so its bottom quad never clips into the floor.
+function VFXRunner.floorSafeSize(worldY: number, groundY: number, desiredSize: number, margin: number?): number
+	local clearance = math.max(1.0, worldY - (groundY + (margin or 0.30)))
+	return math.min(desiredSize, clearance * 1.85)
+end
+
 --- Fail-fast ParticleEmitter builder preventing silent nil Transparency or placeholder textures.
 function VFXRunner.makeEmitter(parent: Instance, props: { [string]: any }): ParticleEmitter
 	assert(parent ~= nil, "VFXRunner.makeEmitter: parent is required")
@@ -103,7 +109,11 @@ function VFXRunner.makeEmitter(parent: Instance, props: { [string]: any }): Part
 	e.Brightness = props.br or 1
 	e.ZOffset = props.z or 0
 	e.Orientation = props.orient or Enum.ParticleOrientation.FacingCamera
-	e.LockedToPart = (props.locked ~= nil) and props.locked or true
+	if props.locked ~= nil then
+		e.LockedToPart = props.locked
+	else
+		e.LockedToPart = true
+	end
 	e.EmissionDirection = props.dir or Enum.NormalId.Top
 	e.Rate = props.rate or 0
 	e.Lifetime = props.life or NumberRange.new(0.6, 0.9)

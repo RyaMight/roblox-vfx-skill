@@ -129,7 +129,7 @@ Snapshot extracted read-only from Roblox Studio via MCP (`execute_luau` + `scree
 | `15667561065` | (BF ring) | `Grid4x4 / OneShot` | `VelocityPerpendicular` | `-10 / 4` | `0 → 9.7` |
 | `14933703449` | `Shockwave1` | `None / OneShot` | `VelocityPerpendicular` | `0 / 1.5` | `0 → 5.75` |
 | `13819558160` | `Shockwave2` | `None / OneShot` | `VelocityPerpendicular` | `0 / 1` | `0 → 8.1` |
-| `13417032203` | (contracting) | `None / OneShot` | `VelocityPerpendicular` | `-10 / 4` | `12.9 → 0` |
+| `13417032203` | (contracting 4-pt cross) | `None / OneShot` | `VelocityPerpendicular` / `FacingCamera` | `0–1 / 3–4.6` | `8–12 → 0.2` (actually a sharp 4-point star/cross!) |
 
 ### B. Wind Rings *(DO NOT use as sparks or motes!)*
 | Asset ID | Emitter Name | Layout / Mode | Orientation | Typical `LE / BR` | Typical Size |
@@ -141,14 +141,16 @@ Snapshot extracted read-only from Roblox Studio via MCP (`execute_luau` + `scree
 | `14329791140` | `Wind3` | `Grid4x4 / OneShot` | `VelocityPerpendicular` | `1 / 1` | `0 → 8.1` |
 
 ### C. Lightning Flipbooks (`Grid4x4 / OneShot`)
-| Asset ID | Emitter Name | Orientation | Typical `LE / BR` | Typical Size |
+> **Empirical Shader Finding (Verified Live in Studio):** All 6 sheets below are painted with a **dark/black interior core and white outer rim**. Rendering them at **`LE = 0`, `LI = 0`, `BR = 4.2–4.8`** preserves a **velvet pitch-black ink core** while blooming the rim into a blazing elemental corona (true MAPPA JJK Black Flash look!). Avoid `LE = 1` if you want the black core visible.
+
+| Asset ID | Emitter Name | Orientation | Typical `LE / BR` | Visual Profile & Notes |
 | :--- | :--- | :--- | :--- | :--- |
-| `11492870634` | `Lightning1` | `FacingCamera` | `0` (dark) or `1` (glow) / `1–10` | `2.5–10` |
-| `11564576961` | `FlipbookLightning` | `FacingCamera` | `-5 / 10` | `1.5` |
-| `16177351066` | `Lighting 1` | `FacingCamera` | `0 / 3.6` | `9` |
-| `14934040881` | `Lightning3` | `FacingCamera` | `0 / 1` | `4.86` |
-| `14933397813` | `Lightning2` | `VelocityPerpendicular` | `0 / 1` | `0 → 6.18` |
-| `12362535518` | `Lightning1` | `VelocityPerpendicular` | `0 / 3` | `0 → 6.18` |
+| `11492870634` | `Lightning1` | `FacingCamera` / `VelocityPerpendicular` / `VelocityParallel` | `0 / 4.2–4.8` | **Top pick (clean zero-alpha border!):** crisp multi-kink branching anime lightning with flared ink bends |
+| `16177351066` | `Lighting 1` | `FacingCamera` / `VelocityPerpendicular` / `VelocityParallel` | `0 / 4.4–4.8` | **Top pick (clean zero-alpha border!):** fine organic crackling spiderweb arcs & delicate filaments |
+| `11564576961` | `FlipbookLightning` | `FacingCamera` | `0 / 4.2–4.6` | Snaking calligraphic electric arcs (`Size 2.5–7`) |
+| `14934040881` | `Lightning3` | `FacingCamera` | `0 / 3.8–4.4` | Thick bold ink blobs/flares — keep `Size <= 4.5` (looks chunky up close if scaled huge!) |
+| `14933397813` | `Lightning2` | `VelocityPerpendicular` | `0 / 3.8–4.4` | Planar arcs; can show subtle border haze at `BR >= 5` & `Size >= 15` on floors (prefer `11492870634` / `16177351066` for wide floor webs) |
+| `12362535518` | `Lightning1` | `VelocityPerpendicular` | `0 / 3.8–4.4` | Planar arcs; same high-BR floor border-haze caveat as `14933397813` |
 
 ### D. Slash / Velocity Streaks (`VelocityParallel`)
 | Asset ID | Emitter Name | Layout / Mode | Typical `LE / BR` | Typical Size |
@@ -172,16 +174,16 @@ Snapshot extracted read-only from Roblox Studio via MCP (`execute_luau` + `scree
 | Asset ID | Emitter / Object | Layout / Mode | Orientation / Use | Notes |
 | :--- | :--- | :--- | :--- | :--- |
 | `13634052022` | `ToonImpact` | `Grid4x4 / OneShot` | `FacingCamera` | `LE=0, BR=5.8, Size=8` |
-| `13604373157` | `splat1` | `Grid4x4 / OneShot` | `FacingCamera` | `RGB(0,0,0)` ink splat, `LE=0, Z=2` |
+| `13604373157` | `splat1` | `Grid4x4 / OneShot` | **ARCHIVED — DO NOT USE** | Returns `Requested asset is archived` in Studio! Replace with verified `15123700665` (`#040106`, `LE=0`) |
 | `15611818891` | (BF flash) | `Grid4x4 / OneShot` | `FacingCamera` | `LE=-1, BR=4, Size=8–9` |
 | `15343112743` | (BF burst) | `Grid4x4 / OneShot` | `FacingCamera` / `VelocityPerpendicular` | `LE=-1, BR=4, Size=8` |
-| `15123700665` | (BF puff) | `Grid4x4 / OneShot` | `FacingCamera` | `LE=-1, BR=4, Size=0→17.3` |
+| `15123700665` | (BF puff / ink splat) | `Grid4x4 / OneShot` | `FacingCamera` | Verified replacement for archived `13604373157`; crisp dark ink burst at `#040106`, `LE=0` |
 | `7216851225` | `Smoke` | `None` | `FacingCamera` | `Speed=30, Drag=4, SubtleWind` |
 | `16669702010` | `Star Paricle` | `Grid2x2 / Loop` | `FacingCamera` / `WorldUp` | `fps=10, LE=1, BR=1–3.2` |
 | `6679618752` | `Glow1` | `None / Loop` | `FacingCamera` | Soft glow backdrop, `LE=1, BR=1.25` |
 | `16034702358` | `Rocks` | `Grid2x2 / OneShot` | `FacingCamera` | `Speed=15–250, LE=0, Locked=false` |
 | `16618677089` | `Billboard 1` (`VFX 34`) | `None` (Single-frame) | `BillboardGui` / `VelocityPerpendicular` | Arcane rune circle (`LI=0.35`, `Trans=0.75`) |
-| `3052949762` | `Billboard 2` (`VFX 34`) | `None` (Single-frame) | `BillboardGui` / `FacingCamera` | Center lens flare star (`LI=0.35`) |
+| `3052949762` | `Billboard 2` (`VFX 34`) | `None` (Single-frame) | `BillboardGui` / `FacingCamera` | Verified working 4-point lens flare star (`AssetFetchStatus.Success`; avoid `86936229409295` on `ParticleEmitter` — fails content representation) |
 
 ### G. Verified `Beam` & `Trail` Textures
 - **Beams (`77` unique):**
