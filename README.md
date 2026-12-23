@@ -57,7 +57,7 @@ See [references/vfx-pack-analysis.md](references/vfx-pack-analysis.md) for full 
 Copy or clone this repository into your global Antigravity skills folder (or your workspace's `.agents/skills/roblox-vfx/`):
 
 ```bash
-git clone <your-repo-url> ~/.gemini/config/skills/roblox-vfx
+git clone https://github.com/RyaMight/roblox-vfx-skill.git
 ```
 
 *(Optionally exclude `map/` and `docs/` if you want a smaller skill folder, though the `.rbxl` is only `1.3 MB`.)*
@@ -76,5 +76,5 @@ Open `map/200 VFX PACK HIGH QUALITY.rbxl` directly in Roblox Studio to inspect `
 ---
 
 ## Notes & Attribution
-- The included `200 VFX PACK HIGH QUALITY.rbxl` is a pure visual asset pack (`0` scripts) with legacy `Sound` objects and duplicate `Lighting` effects. Strip duplicate post-processing effects and prefer Roblox's modern **Audio API** (`AudioPlayer` + `Wire` + `AudioEmitter`) for new projects.
-- Verify ownership, permissions, and moderation status of third-party texture/mesh IDs before publishing commercial experiences.
+
+Map and vfx by : Aevroy / https://youtu.be/xovK02Tg-ZU?si=10ZnJiPIaUR7C4Lo
